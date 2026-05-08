@@ -1,0 +1,1679 @@
+<!doctype html>
+<html lang="fr" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="Favion.jpeg" type="image/x-icon" />
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="Style.css" />
+
+    <title>Ridix Elixir | Haute Parfumerie Accessible Niger</title>
+
+    <style>
+      /* CONFIGURATION DES VARIABLES DE LUXE */
+      :root {
+        --gold-light: #fde68a;
+        --gold-primary: #fbbf24;
+        --gold-dark: #d97706;
+        --bg-deep: #020617;
+        --card-glass: rgba(15, 23, 42, 0.7);
+      }
+
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background-color: var(--bg-deep);
+        color: #f1f5f9;
+        line-height: 1.6;
+      }
+
+      .serif {
+        font-family: "Playfair Display", serif;
+      }
+
+      /* EFFET DE TEXTE DORÉ DYNAMIQUE */
+      .gold-gradient {
+        background: linear-gradient(
+          to right,
+          #fde68a,
+          #fbbf24,
+          #d97706,
+          #fbbf24,
+          #fde68a
+        );
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: shine 3s linear infinite;
+      }
+
+      @keyframes shine {
+        to {
+          background-position: 200% center;
+        }
+      }
+
+      /* CARTES AVEC EFFET DE PROFONDEUR */
+      .premium-card {
+        background: var(--card-glass);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      .premium-card:hover {
+        transform: translateY(-15px) scale(1.02);
+        border-color: var(--gold-primary);
+        box-shadow:
+          0 30px 60px rgba(0, 0, 0, 0.5),
+          0 0 20px rgba(251, 191, 36, 0.1);
+      }
+
+      /* BOUTON WHATSAPP STYLE LUXE */
+      .btn-whatsapp {
+        background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+        box-shadow: 0 10px 20px rgba(217, 119, 6, 0.2);
+        transition: all 0.4s ease;
+      }
+
+      .btn-whatsapp:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 30px rgba(217, 119, 6, 0.4);
+      }
+
+      /* SCROLLBAR PERSONNALISÉE */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg-deep);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #1e293b;
+        border-radius: 10px;
+        border: 2px solid var(--bg-deep);
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--gold-primary);
+      }
+
+      /* ANIMATIONS DE RÉVÉLATION */
+      .reveal {
+        opacity: 0;
+        transform: translateY(50px);
+        transition: 1.2s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* PANIER LATÉRAL */
+      #cart-panel {
+        transition: all 0.5s cubic-bezier(0.7, 0, 0.3, 1);
+      }
+
+      .product-img {
+        transition: transform 0.8s ease;
+      }
+      .premium-card:hover .product-img {
+        transform: scale(1.15) rotate(2deg);
+      }
+    </style>
+  </head>
+  <body class="antialiased overflow-x-hidden">
+    <nav
+      class="fixed top-0 w-full z-[100] transition-all duration-500 py-6 px-8"
+      id="main-nav"
+    >
+      <div
+        class="max-w-7xl mx-auto flex justify-between items-center bg-slate-900/60 backdrop-blur-2xl rounded-full px-10 py-4 border border-white/5 shadow-2xl"
+      >
+        <div class="flex items-center gap-4 group">
+          <div
+            class="h-12 w-12 bg-amber-400 rounded-full flex items-center justify-center shadow-lg group-hover:rotate-[360deg] transition-transform duration-1000"
+          >
+            <img src="Logo.png" alt="Logo" class="h-8 w-auto" />
+          </div>
+          <div class="flex flex-col">
+            <span class="text-xl font-black tracking-[0.3em] text-white"
+              >RIDIX</span
+            >
+            <span
+              class="text-[8px] tracking-[0.6em] text-amber-400 font-bold uppercase"
+              >Élixir de Luxe</span
+            >
+          </div>
+        </div>
+
+        <ul
+          class="hidden lg:flex items-center gap-10 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400"
+        >
+          <li>
+            <a href="#home" class="hover:text-amber-400 transition">Héritage</a>
+          </li>
+          <li>
+            <a href="#collection" class="hover:text-amber-400 transition"
+              >La Collection</a
+            >
+          </li>
+          <li>
+            <a href="#about" class="hover:text-amber-400 transition"
+              >Notre Vision</a
+            >
+          </li>
+          <li>
+            <a href="#faq" class="hover:text-amber-400 transition">Aide</a>
+          </li>
+        </ul>
+
+        <div class="flex items-center gap-6">
+          <button onclick="openCart()" class="relative p-2 group">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-7 w-7 text-white group-hover:text-amber-400 transition"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
+              />
+            </svg>
+            <span
+              id="cart-badge"
+              class="absolute -top-1 -right-1 bg-amber-500 text-slate-950 text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center border-2 border-slate-950"
+              >0</span
+            >
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div
+      id="cart-panel"
+      class="fixed inset-y-0 right-0 w-full max-w-md bg-slate-950 z-[110] transform translate-x-full shadow-[0_0_100px_rgba(0,0,0,0.8)] border-l border-amber-400/20 p-10 flex flex-col"
+    >
+      <div class="flex justify-between items-center mb-12">
+        <h2 class="text-3xl font-serif italic text-amber-300">Ma Sélection</h2>
+        <button
+          onclick="closeCart()"
+          class="h-10 w-10 flex items-center justify-center rounded-full bg-slate-900 text-white hover:bg-amber-400 hover:text-black transition"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-6 w-6"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <div
+        id="cart-content"
+        class="flex-grow overflow-y-auto space-y-6 custom-scroll"
+      >
+        <div class="text-center py-20 text-slate-600 italic">
+          Votre écrin est vide...
+        </div>
+      </div>
+
+      <div class="mt-10 pt-10 border-t border-slate-900">
+        <div class="flex justify-between items-center mb-10">
+          <span class="text-slate-400 uppercase tracking-widest text-xs"
+            >Estimation Totale</span
+          >
+          <span id="total-price" class="text-3xl font-black text-amber-300"
+            >0 CFA</span
+          >
+        </div>
+        <a
+          href="#order-section"
+          onclick="closeCart()"
+          class="block w-full py-6 btn-whatsapp text-center rounded-2xl text-slate-950 font-black uppercase tracking-widest"
+          >Confirmer ma Commande</a
+        >
+      </div>
+    </div>
+
+    <section
+      id="home"
+      class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20"
+    >
+      <div
+        class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1547887538-e3a2f32cb1cc?auto=format&fit=crop&q=80')] bg-cover bg-center opacity-20 scale-110 blur-sm"
+      ></div>
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-slate-950 via-transparent to-slate-950"
+      ></div>
+
+      <div class="relative z-10 text-center px-6">
+        <div
+          class="reveal inline-block mb-10 px-6 py-2 border border-amber-400/20 rounded-full backdrop-blur-md"
+        >
+          <span
+            class="text-amber-400 text-[10px] font-black uppercase tracking-[0.5em]"
+            >Niamey • Zinder • Maradi • Tahoua</span
+          >
+        </div>
+        <h1
+          class="reveal text-7xl md:text-[10rem] font-serif font-bold leading-none mb-8"
+        >
+          Ridix <span class="gold-gradient italic">Élixir</span>
+        </h1>
+        <p
+          class="reveal text-slate-400 text-lg md:text-2xl max-w-3xl mx-auto font-light leading-relaxed mb-16"
+        >
+          Le prestige ne devrait pas être un luxe. Découvrez l'essence des plus
+          grandes fragrances mondiales à prix responsable.
+        </p>
+        <div
+          class="reveal flex flex-col md:flex-row items-center justify-center gap-8"
+        >
+          <a
+            href="#collection"
+            class="btn-whatsapp px-12 py-6 rounded-full text-sm font-black uppercase tracking-[0.2em] text-slate-950"
+            >Découvrir la Collection</a
+          >
+          <div
+            class="flex items-center gap-4 px-8 py-5 glass-nav rounded-full border border-white/5"
+          >
+            <span class="h-3 w-3 bg-green-500 rounded-full animate-ping"></span>
+            <span
+              class="text-xs font-bold uppercase tracking-widest text-slate-300"
+              >En ligne : +227 76 26 94 49</span
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="py-40 px-8">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-24 items-center">
+        <div class="reveal relative">
+          <div
+            class="absolute -top-10 -left-10 w-40 h-40 border-l-4 border-t-4 border-amber-400/30"
+          ></div>
+          <img
+            src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&q=80"
+            class="rounded-[4rem] shadow-2xl grayscale hover:grayscale-0 transition duration-1000"
+            alt="About"
+          />
+          <div
+            class="absolute -bottom-10 -right-10 glass-card p-8 rounded-3xl border border-amber-400/20"
+          >
+            <p class="text-amber-300 font-serif italic text-3xl">
+              "Le parfum est l'ombre de l'âme."
+            </p>
+          </div>
+        </div>
+        <div class="reveal space-y-10">
+          <h2 class="text-5xl font-serif font-bold">
+            Pourquoi choisir <br /><span class="text-amber-400 italic"
+              >Ridix Elixir ?</span
+            >
+          </h2>
+          <p class="text-slate-400 leading-loose text-lg">
+            Nous avons parcouru le monde pour trouver les essences les plus
+            pures. Notre mission est simple : offrir à chaque Nigérien et
+            Nigérienne l'élégance des grandes maisons comme Lacoste ou Paco
+            Rabanne, mais dans un format accessible et une concentration
+            intense.
+          </p>
+          <div class="grid grid-cols-2 gap-8">
+            <div class="p-6 bg-slate-900/50 rounded-3xl border border-white/5">
+              <span class="text-4xl block mb-4">🏆</span>
+              <h4 class="font-bold text-white mb-2">Qualité Premium</h4>
+              <p class="text-xs text-slate-500 leading-relaxed">
+                Concentration en extrait de parfum pour une tenue de 24h.
+              </p>
+            </div>
+            <div class="p-6 bg-slate-900/50 rounded-3xl border border-white/5">
+              <span class="text-4xl block mb-4">🌍</span>
+              <h4 class="font-bold text-white mb-2">Livraison Partout</h4>
+              <p class="text-xs text-slate-500 leading-relaxed">
+                De Niamey à Agadez, nous vous livrons à domicile.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="admin-panel"
+      class="hidden py-20 px-4 md:px-8 bg-slate-900/70"
+      style="display: none"
+      aria-hidden="true"
+    >
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16 reveal">
+          <span
+            class="text-[10px] uppercase tracking-[0.3em] text-amber-400 font-black"
+            >Espace Administrateur</span
+          >
+          <h2 class="text-5xl md:text-6xl font-serif font-bold mt-6 text-white">
+            Dashboard Administrateur
+          </h2>
+          <p class="mt-6 text-slate-400 max-w-2xl mx-auto">
+            Gestion complète des ventes, stocks et statistiques en temps réel.
+          </p>
+        </div>
+
+        <!-- Statistiques principales -->
+        <div class="grid lg:grid-cols-4 gap-6 mb-12">
+          <div
+            class="premium-card rounded-2xl p-6 bg-slate-950/90 border border-amber-400/10"
+          >
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-slate-400 text-sm uppercase tracking-widest">
+                  Ventes Totales
+                </p>
+                <p class="text-3xl font-black text-amber-400" id="totalSales">
+                  0 CFA
+                </p>
+              </div>
+              <div
+                class="h-12 w-12 bg-amber-400/10 rounded-full flex items-center justify-center"
+              >
+                <svg
+                  class="h-6 w-6 text-amber-400"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="premium-card rounded-2xl p-6 bg-slate-950/90 border border-amber-400/10"
+          >
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-slate-400 text-sm uppercase tracking-widest">
+                  Commandes
+                </p>
+                <p class="text-3xl font-black text-amber-400" id="totalOrders">
+                  0
+                </p>
+              </div>
+              <div
+                class="h-12 w-12 bg-amber-400/10 rounded-full flex items-center justify-center"
+              >
+                <svg
+                  class="h-6 w-6 text-amber-400"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="premium-card rounded-2xl p-6 bg-slate-950/90 border border-amber-400/10"
+          >
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-slate-400 text-sm uppercase tracking-widest">
+                  Stock Total
+                </p>
+                <p class="text-3xl font-black text-amber-400" id="totalStock">
+                  0
+                </p>
+              </div>
+              <div
+                class="h-12 w-12 bg-amber-400/10 rounded-full flex items-center justify-center"
+              >
+                <svg
+                  class="h-6 w-6 text-amber-400"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="premium-card rounded-2xl p-6 bg-slate-950/90 border border-amber-400/10"
+          >
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-slate-400 text-sm uppercase tracking-widest">
+                  Connexions
+                </p>
+                <p
+                  class="text-3xl font-black text-amber-400"
+                  id="totalConnections"
+                >
+                  0
+                </p>
+              </div>
+              <div
+                class="h-12 w-12 bg-amber-400/10 rounded-full flex items-center justify-center"
+              >
+                <svg
+                  class="h-6 w-6 text-amber-400"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gestion des stocks -->
+        <div class="grid lg:grid-cols-2 gap-10 mb-12">
+          <div
+            class="premium-card rounded-2xl p-8 bg-slate-950/90 border border-amber-400/10"
+          >
+            <h3 class="text-2xl font-bold mb-6 text-white">
+              Gestion des Stocks
+            </h3>
+            <div class="space-y-4" id="stockManagement">
+              <!-- Les stocks seront générés dynamiquement -->
+            </div>
+          </div>
+
+          <div
+            class="premium-card rounded-2xl p-8 bg-slate-950/90 border border-amber-400/10"
+          >
+            <h3 class="text-2xl font-bold mb-6 text-white">
+              Historique des Ventes
+            </h3>
+            <div class="space-y-3 max-h-96 overflow-y-auto" id="salesHistory">
+              <p class="text-slate-400 text-sm">Aucune vente enregistrée</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Logs et abonnés -->
+        <div class="grid lg:grid-cols-2 gap-10 mb-12">
+          <!-- Logs de connexion -->
+          <div
+            class="premium-card rounded-2xl p-8 bg-slate-950/90 border border-amber-400/10"
+          >
+            <h3 class="text-2xl font-bold mb-6 text-white">
+              Logs de Connexion
+            </h3>
+            <div class="space-y-3 max-h-64 overflow-y-auto" id="connectionLogs">
+              <p class="text-slate-400 text-sm">Aucun log de connexion</p>
+            </div>
+            <button
+              onclick="clearConnectionLogs()"
+              class="mt-4 px-4 py-2 bg-slate-800 text-white rounded-lg hover:bg-slate-700 transition"
+            >
+              Effacer les logs
+            </button>
+          </div>
+
+          <!-- Abonnés Newsletter -->
+          <div
+            class="premium-card rounded-2xl p-8 bg-slate-950/90 border border-amber-400/10"
+          >
+            <h3 class="text-2xl font-bold mb-6 text-white">
+              Abonnés Newsletter
+            </h3>
+            <div
+              class="space-y-3 max-h-64 overflow-y-auto"
+              id="newsletterSubscribers"
+            >
+              <p class="text-slate-400 text-sm">Aucun abonné newsletter</p>
+            </div>
+            <button
+              onclick="exportNewsletterData()"
+              class="mt-4 px-4 py-2 bg-amber-400 text-slate-950 rounded-lg hover:bg-amber-300 transition font-bold"
+            >
+              Exporter Emails
+            </button>
+          </div>
+        </div>
+
+        <!-- Actions administrateur -->
+        <div class="grid md:grid-cols-3 gap-6">
+          <button
+            onclick="exportSalesData()"
+            class="premium-card rounded-2xl p-6 bg-slate-950/90 border border-amber-400/10 hover:border-amber-400/30 transition text-center"
+          >
+            <svg
+              class="h-8 w-8 text-amber-400 mx-auto mb-3"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+              />
+            </svg>
+            <h4 class="text-lg font-bold text-white mb-2">Exporter Données</h4>
+            <p class="text-slate-400 text-sm">Télécharger les statistiques</p>
+          </button>
+
+          <button
+            onclick="resetAllData()"
+            class="premium-card rounded-2xl p-6 bg-slate-950/90 border border-red-400/10 hover:border-red-400/30 transition text-center"
+          >
+            <svg
+              class="h-8 w-8 text-red-400 mx-auto mb-3"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+              />
+            </svg>
+            <h4 class="text-lg font-bold text-white mb-2">Reset Données</h4>
+            <p class="text-slate-400 text-sm">Réinitialiser tout</p>
+          </button>
+
+          <button
+            onclick="logoutAdmin()"
+            class="premium-card rounded-2xl p-6 bg-slate-950/90 border border-slate-400/10 hover:border-slate-400/30 transition text-center"
+          >
+            <svg
+              class="h-8 w-8 text-slate-400 mx-auto mb-3"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+              />
+            </svg>
+            <h4 class="text-lg font-bold text-white mb-2">Déconnexion</h4>
+            <p class="text-slate-400 text-sm">Quitter l'admin</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="collection" class="py-40 px-8 bg-slate-950">
+      <div class="max-w-7xl mx-auto text-center mb-32">
+        <h2 class="reveal text-6xl font-serif font-bold mb-6 italic">
+          Collection <span class="text-amber-400">Poche & Prestige</span>
+        </h2>
+        <p
+          class="reveal text-slate-500 uppercase tracking-[0.4em] text-[10px] font-black"
+        >
+          Chaque flacon est une promesse d'exception • Maximum 5.000 CFA
+        </p>
+        <div
+          class="reveal h-1 w-24 bg-amber-400 mx-auto mt-10 rounded-full"
+        ></div>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-12 max-w-7xl mx-auto">
+        <div
+          class="reveal premium-card rounded-[3.5rem] p-10 flex flex-col group"
+        >
+          <div
+            class="relative h-80 w-full mb-10 overflow-hidden rounded-[2.5rem] bg-slate-900"
+          >
+            <img
+              src="scandal.jpeg"
+              class="product-img w-full h-full object-cover opacity-60"
+              alt="Scandal"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-slate-950 to-transparent"
+            ></div>
+            <div
+              class="absolute top-6 left-6 px-4 py-1 bg-amber-400 text-slate-950 text-[10px] font-black rounded-full"
+            >
+              EN STOCK
+            </div>
+          </div>
+          <h3 class="text-3xl font-bold mb-2">SCANDAL</h3>
+          <p class="text-slate-500 text-xs italic mb-8">
+            Notes : Miel, Gardénia, Patchouli intense.
+          </p>
+          <div
+            class="mt-auto flex justify-between items-center pt-8 border-t border-white/5"
+          >
+            <div class="flex flex-col">
+              <span class="text-amber-400 font-black text-3xl italic"
+                >4.500 <span class="text-xs">CFA</span></span
+              >
+              <span
+                class="text-[8px] text-slate-600 uppercase font-bold tracking-widest"
+                >Prix Ridix</span
+              >
+            </div>
+            <button
+              onclick="addToCart('SCANDAL', 4500)"
+              class="h-14 w-14 bg-white text-slate-950 rounded-full flex items-center justify-center hover:bg-amber-400 transition-all duration-500 group-hover:rotate-12"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 4v16m8-8H4"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="reveal premium-card rounded-[3.5rem] p-10 flex flex-col group"
+        >
+          <div
+            class="relative h-80 w-full mb-10 overflow-hidden rounded-[2.5rem] bg-slate-900"
+          >
+            <img
+              src="Lacostenoir.png"
+              class="product-img w-full h-full object-cover opacity-60"
+              alt="Lacoste Noir"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-slate-950 to-transparent"
+            ></div>
+          </div>
+          <h3 class="text-3xl font-bold mb-2 uppercase tracking-tighter">
+            Lacoste Noir
+          </h3>
+          <p class="text-slate-500 text-xs italic mb-8">
+            Notes : Pastèque, Basilic, Chocolat Noir.
+          </p>
+          <div
+            class="mt-auto flex justify-between items-center pt-8 border-t border-white/5"
+          >
+            <div class="flex flex-col">
+              <span class="text-amber-400 font-black text-3xl italic"
+                >3.500 <span class="text-xs">CFA</span></span
+              >
+              <span
+                class="text-[8px] text-slate-600 uppercase font-bold tracking-widest"
+                >Prix Ridix</span
+              >
+            </div>
+            <button
+              onclick="addToCart('LACOSTE NOIR', 3500)"
+              class="h-14 w-14 bg-white text-slate-950 rounded-full flex items-center justify-center hover:bg-amber-400 transition-all duration-500"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 4v16m8-8H4"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="reveal premium-card rounded-[3.5rem] p-10 flex flex-col group border-amber-400/30"
+        >
+          <div
+            class="relative h-80 w-full mb-10 overflow-hidden rounded-[2.5rem] bg-slate-900"
+          >
+            <img
+              src="interdit.png"
+              class="product-img w-full h-full object-cover opacity-60"
+              alt="L'Interdit"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-slate-950 to-transparent"
+            ></div>
+            <div
+              class="absolute top-6 left-6 px-4 py-1 bg-amber-400 text-slate-950 text-[10px] font-black rounded-full italic"
+            >
+              ÉDITION SPÉCIALE
+            </div>
+          </div>
+          <h3 class="text-3xl font-bold mb-2 uppercase tracking-tighter italic">
+            L'Interdit
+          </h3>
+          <p class="text-slate-500 text-xs italic mb-8">
+            Notes : Fleurs Blanches, Patchouli, Vétiver.
+          </p>
+          <div
+            class="mt-auto flex justify-between items-center pt-8 border-t border-white/5"
+          >
+            <div class="flex flex-col">
+              <span class="text-amber-400 font-black text-3xl italic"
+                >5.000 <span class="text-xs">CFA</span></span
+              >
+              <span
+                class="text-[8px] text-slate-600 uppercase font-bold tracking-widest"
+                >Prix Ridix</span
+              >
+            </div>
+            <button
+              onclick="addToCart('L\'INTERDIT', 5000)"
+              class="h-14 w-14 bg-white text-slate-950 rounded-full flex items-center justify-center hover:bg-amber-400 transition-all duration-500"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 4v16m8-8H4"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="reveal premium-card rounded-[3.5rem] p-10 flex flex-col group"
+        >
+          <div
+            class="relative h-80 w-full mb-10 overflow-hidden rounded-[2.5rem] bg-slate-900"
+          >
+            <img
+              src="1mili.png"
+              class="product-img w-full h-full object-cover opacity-60"
+              alt="1 Million"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-slate-950 to-transparent"
+            ></div>
+          </div>
+          <h3 class="text-3xl font-bold mb-2 uppercase tracking-tighter">
+            1 Million
+          </h3>
+          <p class="text-slate-500 text-xs italic mb-8">
+            Notes : Mandarine, Cannelle, Cuir Blond.
+          </p>
+          <div
+            class="mt-auto flex justify-between items-center pt-8 border-t border-white/5"
+          >
+            <div class="flex flex-col">
+              <span class="text-amber-400 font-black text-3xl italic"
+                >4.000 <span class="text-xs">CFA</span></span
+              >
+              <span
+                class="text-[8px] text-slate-600 uppercase font-bold tracking-widest"
+                >Prix Ridix</span
+              >
+            </div>
+            <button
+              onclick="addToCart('1 MILLION', 4000)"
+              class="h-14 w-14 bg-white text-slate-950 rounded-full flex items-center justify-center hover:bg-amber-400 transition-all duration-500"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 4v16m8-8H4"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="reveal premium-card rounded-[3.5rem] p-10 flex flex-col group bg-amber-400/5"
+        >
+          <div
+            class="relative h-80 w-full mb-10 overflow-hidden rounded-[2.5rem] bg-slate-900"
+          >
+            <img
+              src="Fatma.png"
+              class="product-img w-full h-full object-cover opacity-60"
+              alt="Fatma"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-slate-950 to-transparent"
+            ></div>
+          </div>
+          <h3
+            class="text-3xl font-bold mb-2 uppercase tracking-widest text-amber-300"
+          >
+            Fatma
+          </h3>
+          <p class="text-slate-500 text-xs italic mb-8">
+            Notes : Bouquet Floral Oriental, Musc Blanc.
+          </p>
+          <div
+            class="mt-auto flex justify-between items-center pt-8 border-t border-white/5"
+          >
+            <div class="flex flex-col">
+              <span class="text-amber-400 font-black text-3xl italic"
+                >2.500 <span class="text-xs">CFA</span></span
+              >
+              <span
+                class="text-[8px] text-slate-600 uppercase font-bold tracking-widest"
+                >Prix Ridix</span
+              >
+            </div>
+            <button
+              onclick="addToCart('FATMA', 2500)"
+              class="h-14 w-14 bg-white text-slate-950 rounded-full flex items-center justify-center hover:bg-amber-400 transition-all duration-500"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 4v16m8-8H4"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-40 bg-slate-900/40 px-8">
+      <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 text-center">
+        <div class="reveal">
+          <div
+            class="h-20 w-20 bg-amber-400/10 rounded-full flex items-center justify-center mx-auto mb-8 border border-amber-400/20"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-8 w-8 text-amber-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+          </div>
+          <h4 class="text-lg font-bold mb-4 uppercase tracking-tighter">
+            Paiement Cash
+          </h4>
+          <p class="text-slate-500 text-xs leading-relaxed">
+            Payez à la livraison, une fois le produit entre vos mains.
+          </p>
+        </div>
+        <div class="reveal">
+          <div
+            class="h-20 w-20 bg-amber-400/10 rounded-full flex items-center justify-center mx-auto mb-8 border border-amber-400/20"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-8 w-8 text-amber-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                d="M13 10V3L4 14h7v7l9-11h-7z"
+              />
+            </svg>
+          </div>
+          <h4 class="text-lg font-bold mb-4 uppercase tracking-tighter">
+            Livraison 24h
+          </h4>
+          <p class="text-slate-500 text-xs leading-relaxed">
+            Service express sur Niamey et expédition rapide en région.
+          </p>
+        </div>
+        <div class="reveal">
+          <div
+            class="h-20 w-20 bg-amber-400/10 rounded-full flex items-center justify-center mx-auto mb-8 border border-amber-400/20"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-8 w-8 text-amber-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+              />
+            </svg>
+          </div>
+          <h4 class="text-lg font-bold mb-4 uppercase tracking-tighter">
+            Qualité Pure
+          </h4>
+          <p class="text-slate-500 text-xs leading-relaxed">
+            Concentré de parfum sans coupure. Sillage garanti.
+          </p>
+        </div>
+        <div class="reveal">
+          <div
+            class="h-20 w-20 bg-amber-400/10 rounded-full flex items-center justify-center mx-auto mb-8 border border-amber-400/20"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-8 w-8 text-amber-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"
+              />
+            </svg>
+          </div>
+          <h4 class="text-lg font-bold mb-4 uppercase tracking-tighter">
+            Assistance 7j/7
+          </h4>
+          <p class="text-slate-500 text-xs leading-relaxed">
+            Une question ? Notre équipe vous répond sur WhatsApp.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="offers"
+      class="py-40 px-8 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950"
+    >
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-20 reveal">
+          <span
+            class="text-[10px] uppercase tracking-[0.3em] text-amber-400 font-black"
+            >Offres Spéciales</span
+          >
+          <h2 class="text-5xl md:text-6xl font-serif font-bold mt-6 text-white">
+            Packs d'Essence pour chaque moment
+          </h2>
+          <p class="mt-6 text-slate-400 max-w-3xl mx-auto">
+            Des coffrets exclusifs et des remises réservées aux clients qui
+            souhaitent composer leur signature olfactive.
+          </p>
+        </div>
+        <div class="grid lg:grid-cols-3 gap-10">
+          <article
+            class="reveal premium-card rounded-[3rem] p-10 border border-amber-400/10 bg-slate-950/90 hover:border-amber-400/25"
+          >
+            <div
+              class="text-amber-300 uppercase text-[10px] tracking-[0.4em] font-black mb-6"
+            >
+              Pack Découverte
+            </div>
+            <h3 class="text-3xl font-bold mb-4">Trio Éclat</h3>
+            <p class="text-slate-500 mb-8">
+              Trois fragrances sélectionnées pour parcourir vos journées avec
+              confiance.
+            </p>
+            <ul class="space-y-3 text-slate-400 text-sm mb-12">
+              <li>✔ Scandal 30ml</li>
+              <li>✔ Lacoste Noir 30ml</li>
+              <li>✔ Fatma 30ml</li>
+            </ul>
+            <div class="flex items-center justify-between">
+              <span class="text-3xl font-black text-amber-300">10.500 CFA</span>
+              <button
+                onclick="addToCart('PACK TRIO ÉCLAT', 10500)"
+                class="btn-whatsapp px-8 py-4 rounded-full text-sm uppercase tracking-[0.2em] text-slate-950"
+              >
+                Ajouter
+              </button>
+            </div>
+          </article>
+          <article
+            class="reveal premium-card rounded-[3rem] p-10 border border-amber-400/10 bg-slate-950/90 hover:border-amber-400/25"
+          >
+            <div
+              class="text-amber-300 uppercase text-[10px] tracking-[0.4em] font-black mb-6"
+            >
+              Best-seller
+            </div>
+            <h3 class="text-3xl font-bold mb-4">Coffret Signature</h3>
+            <p class="text-slate-500 mb-8">
+              Un coffret prestige avec un parfum iconique et un spray de voyage.
+            </p>
+            <ul class="space-y-3 text-slate-400 text-sm mb-12">
+              <li>✔ L'Interdit 50ml</li>
+              <li>✔ 1 Million 50ml</li>
+              <li>✔ Mini spray voyage</li>
+            </ul>
+            <div class="flex items-center justify-between">
+              <span class="text-3xl font-black text-amber-300">13.800 CFA</span>
+              <button
+                onclick="addToCart('COFFRET SIGNATURE', 13800)"
+                class="btn-whatsapp px-8 py-4 rounded-full text-sm uppercase tracking-[0.2em] text-slate-950"
+              >
+                Ajouter
+              </button>
+            </div>
+          </article>
+          <article
+            class="reveal premium-card rounded-[3rem] p-10 border border-amber-400/10 bg-slate-950/90 hover:border-amber-400/25"
+          >
+            <div
+              class="text-amber-300 uppercase text-[10px] tracking-[0.4em] font-black mb-6"
+            >
+              Économisez
+            </div>
+            <h3 class="text-3xl font-bold mb-4">Pack Luxe</h3>
+            <p class="text-slate-500 mb-8">
+              Cinq parfums de prestige pour offrir ou composer votre propre
+              collection.
+            </p>
+            <ul class="space-y-3 text-slate-400 text-sm mb-12">
+              <li>✔ Scandal 50ml</li>
+              <li>✔ Lacoste Noir 50ml</li>
+              <li>✔ L'Interdit 50ml</li>
+              <li>✔ Fatma 50ml</li>
+              <li>✔ 1 Million 50ml</li>
+            </ul>
+            <div class="flex items-center justify-between">
+              <span class="text-3xl font-black text-amber-300">19.500 CFA</span>
+              <button
+                onclick="addToCart('PACK LUXE', 19500)"
+                class="btn-whatsapp px-8 py-4 rounded-full text-sm uppercase tracking-[0.2em] text-slate-950"
+              >
+                Ajouter
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials" class="py-40 px-8 bg-slate-950">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-20 reveal">
+          <span
+            class="text-[10px] uppercase tracking-[0.3em] text-amber-400 font-black"
+            >Avis Clients</span
+          >
+          <h2 class="text-5xl md:text-6xl font-serif font-bold mt-6 text-white">
+            Ils ont déjà adopté la signature Ridix
+          </h2>
+          <p class="mt-6 text-slate-400 max-w-3xl mx-auto">
+            Découvrez les retours de nos clients satisfaits à Niamey, Zinder et
+            partout au Niger.
+          </p>
+        </div>
+        <div class="grid lg:grid-cols-3 gap-10">
+          <div
+            class="reveal premium-card rounded-[3rem] p-10 bg-slate-900/90 border border-white/5"
+          >
+            <p class="text-slate-400 leading-relaxed mb-8">
+              « Livraison ultra rapide, parfum puissant et tenue incroyable. Je
+              recommande à tous mes amis. »
+            </p>
+            <div>
+              <h4 class="text-white font-bold">Aïcha M.</h4>
+              <span class="text-amber-400 text-xs uppercase tracking-[0.3em]"
+                >Niamey</span
+              >
+            </div>
+          </div>
+          <div
+            class="reveal premium-card rounded-[3rem] p-10 bg-slate-900/90 border border-white/5"
+          >
+            <p class="text-slate-400 leading-relaxed mb-8">
+              « Le parfum Fatma est devenu mon favori. Le service client est
+              très pro et le suivi est excellent. »
+            </p>
+            <div>
+              <h4 class="text-white font-bold">Issa D.</h4>
+              <span class="text-amber-400 text-xs uppercase tracking-[0.3em]"
+                >Zinder</span
+              >
+            </div>
+          </div>
+          <div
+            class="reveal premium-card rounded-[3rem] p-10 bg-slate-900/90 border border-white/5"
+          >
+            <p class="text-slate-400 leading-relaxed mb-8">
+              « Superbe expérience ! Le coffret signature était parfait pour un
+              cadeau. »
+            </p>
+            <div>
+              <h4 class="text-white font-bold">Maman R.</h4>
+              <span class="text-amber-400 text-xs uppercase tracking-[0.3em]"
+                >Maradi</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="newsletter"
+      class="py-40 px-8 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950"
+    >
+      <div class="max-w-5xl mx-auto text-center reveal">
+        <span
+          class="text-[10px] uppercase tracking-[0.3em] text-amber-400 font-black"
+          >Restez informé</span
+        >
+        <h2 class="text-5xl md:text-6xl font-serif font-bold mt-6 text-white">
+          Recevez les nouveautés et offres privées
+        </h2>
+        <p class="mt-6 text-slate-400 max-w-2xl mx-auto">
+          Abonnez-vous à notre newsletter pour recevoir des codes promotionnels
+          et des invitations aux lancements exclusifs.
+        </p>
+        <form
+          id="newsletterForm"
+          class="mt-12 grid lg:grid-cols-[1.5fr_1fr] gap-6 items-center"
+        >
+          <input
+            type="email"
+            id="newsletterEmail"
+            required
+            placeholder="Votre email"
+            class="w-full bg-slate-900/90 border border-white/10 p-6 rounded-3xl text-white outline-none focus:border-amber-400 transition"
+          />
+          <button
+            type="submit"
+            class="btn-whatsapp px-10 py-6 rounded-3xl uppercase tracking-[0.2em] text-slate-950"
+          >
+            S'abonner
+          </button>
+        </form>
+        <p
+          id="newsletterMessage"
+          class="mt-6 text-slate-500 text-sm italic"
+        ></p>
+      </div>
+    </section>
+
+    <section id="order-section" class="py-40 px-8">
+      <div
+        class="max-w-4xl mx-auto premium-card p-12 md:p-24 rounded-[4rem] border-amber-400/20 border-2"
+      >
+        <div class="text-center mb-20">
+          <h2 class="text-4xl font-serif italic mb-4">
+            Prêt pour l'<span class="text-amber-400">Élixir ?</span>
+          </h2>
+          <p class="text-slate-500 text-sm uppercase tracking-widest font-bold">
+            Remplissez vos informations pour une livraison immédiate
+          </p>
+        </div>
+
+        <form id="deliveryForm" class="space-y-10">
+          <div class="grid md:grid-cols-2 gap-10">
+            <div class="space-y-4">
+              <label
+                class="block text-[10px] font-black uppercase text-slate-500 tracking-[0.2em] ml-4"
+                >Votre Nom Complet</label
+              >
+              <input
+                type="text"
+                id="clientName"
+                required
+                class="w-full bg-slate-950 border border-slate-800 p-6 rounded-3xl focus:border-amber-400 outline-none transition text-white shadow-inner"
+                placeholder="Ex: Ridouane Mayaki"
+              />
+            </div>
+            <div class="space-y-4">
+              <label
+                class="block text-[10px] font-black uppercase text-slate-500 tracking-[0.2em] ml-4"
+                >Numéro de Téléphone</label
+              >
+              <input
+                type="tel"
+                id="clientPhone"
+                required
+                class="w-full bg-slate-950 border border-slate-800 p-6 rounded-3xl focus:border-amber-400 outline-none transition text-white shadow-inner"
+                placeholder="Ex: +227 76 26 94 49"
+              />
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-10">
+            <div class="space-y-4">
+              <label
+                class="block text-[10px] font-black uppercase text-slate-500 tracking-[0.2em] ml-4"
+                >Ville & Quartier</label
+              >
+              <input
+                type="text"
+                id="clientLoc"
+                required
+                class="w-full bg-slate-950 border border-slate-800 p-6 rounded-3xl focus:border-amber-400 outline-none transition text-white shadow-inner"
+                placeholder="Ex: Niamey, Koubia"
+              />
+            </div>
+            <div class="space-y-4">
+              <label
+                class="block text-[10px] font-black uppercase text-slate-500 tracking-[0.2em] ml-4"
+                >Point de Repère</label
+              >
+              <input
+                type="text"
+                id="clientLandmark"
+                class="w-full bg-slate-950 border border-slate-800 p-6 rounded-3xl focus:border-amber-400 outline-none transition text-white shadow-inner"
+                placeholder="Ex: À côté de la mosquée"
+              />
+            </div>
+          </div>
+
+          <div
+            class="p-10 bg-slate-900/80 rounded-[3rem] border border-white/5 mt-10"
+          >
+            <h5
+              class="text-[10px] font-black uppercase text-amber-400 tracking-widest mb-4"
+            >
+              Récapitulatif de votre écrin :
+            </h5>
+            <div id="final-recap" class="text-white font-serif italic text-xl">
+              Aucun parfum sélectionné...
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-8 btn-whatsapp rounded-[2.5rem] flex items-center justify-center gap-6 group shadow-2xl"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="30"
+              height="30"
+              fill="currentColor"
+              class="bi bi-whatsapp group-hover:scale-110 transition"
+              viewBox="0 0 16 16"
+            >
+              <path
+                d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"
+              />
+            </svg>
+            <span class="text-slate-950 font-black uppercase tracking-[0.3em]"
+              >Commander maintenant</span
+            >
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section id="faq" class="py-40 px-8 bg-slate-950">
+      <div class="max-w-4xl mx-auto">
+        <h2
+          class="reveal text-4xl font-serif italic text-center mb-20 underline decoration-amber-400 underline-offset-8"
+        >
+          Questions Fréquentes
+        </h2>
+
+        <div class="space-y-6">
+          <div
+            class="reveal p-8 bg-slate-900/50 rounded-3xl border border-white/5"
+          >
+            <h4
+              class="font-bold text-amber-300 mb-4 tracking-widest uppercase text-xs"
+            >
+              Les parfums sont-ils durables ?
+            </h4>
+            <p class="text-slate-500 text-sm leading-relaxed">
+              Oui, nos parfums sont des extraits hautement concentrés. Une seule
+              application le matin suffit pour tenir jusqu'au soir.
+            </p>
+          </div>
+          <div
+            class="reveal p-8 bg-slate-900/50 rounded-3xl border border-white/5"
+          >
+            <h4
+              class="font-bold text-amber-300 mb-4 tracking-widest uppercase text-xs"
+            >
+              Puis-je tester avant d'acheter ?
+            </h4>
+            <p class="text-slate-500 text-sm leading-relaxed">
+              À Niamey, nos livreurs disposent souvent de testeurs. Vous pouvez
+              sentir la fragrance à la livraison avant de finaliser le paiement.
+            </p>
+          </div>
+          <div
+            class="reveal p-8 bg-slate-900/50 rounded-3xl border border-white/5"
+          >
+            <h4
+              class="font-bold text-amber-300 mb-4 tracking-widest uppercase text-xs"
+            >
+              Comment se passe la livraison en région ?
+            </h4>
+            <p class="text-slate-500 text-sm leading-relaxed">
+              Nous envoyons via les compagnies de transport (Nita, Amana,
+              Azawad). Vous récupérez votre colis à l'agence de votre ville.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <button
+      id="backToTop"
+      class="fixed bottom-8 right-8 z-50 hidden h-14 w-14 rounded-full bg-amber-400 text-slate-950 shadow-2xl flex items-center justify-center transition-transform duration-300 hover:scale-110"
+    >
+      ↑
+    </button>
+
+    <footer class="py-32 px-8 border-t border-white/5">
+      <div class="max-w-7xl mx-auto flex flex-col items-center">
+        <div class="flex items-center gap-4 mb-20">
+          <img
+            src="Logo.png"
+            class="h-20 opacity-30 grayscale"
+            alt="Footer Logo"
+          />
+          <h3 class="text-4xl font-black tracking-widest opacity-20 italic">
+            RIDIX ELIXIR
+          </h3>
+        </div>
+
+        <div
+          class="grid md:grid-cols-3 gap-20 w-full mb-20 text-center md:text-left"
+        >
+          <div class="space-y-6">
+            <h5
+              class="text-amber-400 font-black uppercase text-[10px] tracking-[0.4em]"
+            >
+              Le Concept
+            </h5>
+            <p class="text-slate-600 text-xs leading-loose">
+              Ridix Elixir est né de la passion pour la haute parfumerie et du
+              désir de rendre l'élégance accessible à tous au Niger.
+            </p>
+          </div>
+          <div class="space-y-6">
+            <h5
+              class="text-amber-400 font-black uppercase text-[10px] tracking-[0.4em]"
+            >
+              Liens Utiles
+            </h5>
+            <ul class="text-slate-500 text-xs space-y-4">
+              <li>
+                <a href="#home" class="hover:text-white transition">Héritage</a>
+              </li>
+              <li>
+                <a href="#collection" class="hover:text-white transition"
+                  >La Collection</a
+                >
+              </li>
+              <li>
+                <a href="#order-section" class="hover:text-white transition"
+                  >Passer Commande</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="space-y-6">
+            <h5
+              class="text-amber-400 font-black uppercase text-[10px] tracking-[0.4em]"
+            >
+              Contact Direct
+            </h5>
+            <p class="text-slate-500 text-xs leading-loose">
+              Niamey, Niger<br />WhatsApp: +227 76 26 94 49<br />Email:
+              contact@ridix-elixir.com
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="w-full pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8"
+        >
+          <p class="text-[8px] text-slate-700 uppercase tracking-[0.8em]">
+            &copy; 2026 Ridix Elixir Niger. Crafted for Excellence.
+          </p>
+          <div class="flex gap-10 items-center">
+            <div class="h-4 w-4 bg-slate-800 rounded-full"></div>
+            <div class="h-4 w-4 bg-slate-800 rounded-full"></div>
+            <button
+              onclick="promptAdminGate()"
+              class="h-4 w-4 bg-amber-400/20 hover:bg-amber-400/40 rounded-full transition-all duration-300 cursor-pointer border border-amber-400/30 hover:border-amber-400/60"
+              title="Accès Administrateur"
+            ></button>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // -- CONFIGURATION & ÉTAT --
+      let cart = [];
+      const WHATSAPP_NUM = "22776269449";
+
+      // -- GESTION DU PANIER --
+      function openCart() {
+        document
+          .getElementById("cart-panel")
+          .classList.remove("translate-x-full");
+      }
+
+      function closeCart() {
+        document.getElementById("cart-panel").classList.add("translate-x-full");
+      }
+
+      function addToCart(name, price) {
+        console.log("addToCart called with:", name, price); // Debug log
+        const existing = cart.find((i) => i.name === name);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({ name, price, qty: 1 });
+        }
+        updateCartUI();
+        openCart();
+
+        // Notification visuelle
+        const badge = document.getElementById("cart-badge");
+        badge.classList.add("bg-white", "scale-125");
+        setTimeout(() => badge.classList.remove("bg-white", "scale-125"), 300);
+
+        // Mettre à jour les stocks si admin
+        if (isAdminUser()) {
+          updateStockAfterSale(name, 1);
+          logSale(name, price, 1);
+        }
+      }
+
+      function removeFromCart(index) {
+        cart.splice(index, 1);
+        updateCartUI();
+      }
+
+      function updateCartUI() {
+        const list = document.getElementById("cart-content");
+        const badge = document.getElementById("cart-badge");
+        const totalDisplay = document.getElementById("total-price");
+        const recap = document.getElementById("final-recap");
+
+        if (cart.length === 0) {
+          list.innerHTML = `<div class="text-center py-20 text-slate-600 italic">Votre écrin est vide...</div>`;
+          badge.innerText = "0";
+          totalDisplay.innerText = "0 CFA";
+          recap.innerText = "Aucun parfum sélectionné...";
+          return;
+        }
+
+        let html = "";
+        let total = 0;
+        let count = 0;
+        let recapText = "";
+
+        cart.forEach((item, index) => {
+          total += item.price * item.qty;
+          count += item.qty;
+          recapText += `${item.qty}x ${item.name}, `;
+
+          html += `
+                <div class="flex items-center gap-6 p-6 bg-slate-900 rounded-3xl border border-white/5 group">
+                    <div class="h-16 w-16 bg-slate-950 rounded-xl flex items-center justify-center font-black text-amber-400">
+                        ${item.qty}
+                    </div>
+                    <div class="flex-grow">
+                        <h4 class="text-sm font-bold uppercase tracking-widest text-white">${item.name}</h4>
+                        <p class="text-[10px] text-amber-400/60 uppercase">${item.price.toLocaleString()} CFA</p>
+                    </div>
+                    <button onclick="removeFromCart(${index})" class="text-slate-600 hover:text-red-500 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                    </button>
+                </div>`;
+        });
+
+        list.innerHTML = html;
+        badge.innerText = count;
+        totalDisplay.innerText = total.toLocaleString() + " CFA";
+        recap.innerText = recapText.slice(0, -2);
+      }
+
+      // -- FORMULAIRE & REDIRECTION WHATSAPP --
+      document
+        .getElementById("deliveryForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          if (cart.length === 0) {
+            alert(
+              "Votre panier est vide ! Choisissez une fragrance pour continuer.",
+            );
+            return;
+          }
+
+          const client = {
+            name: document.getElementById("clientName").value,
+            phone: document.getElementById("clientPhone").value,
+            loc: document.getElementById("clientLoc").value,
+            land: document.getElementById("clientLandmark").value,
+          };
+
+          let productStrings = "";
+          let totalOrder = 0;
+          cart.forEach((i) => {
+            productStrings += `- ${i.qty}x ${i.name} (${i.price.toLocaleString()} CFA)\n`;
+            totalOrder += i.price * i.qty;
+          });
+
+          const finalMessage =
+            `✨ *COMMANDE RIDIX ELIXIR* ✨\n\n` +
+            `👤 *CLIENT:* ${client.name}\n` +
+            `📞 *TEL:* ${client.phone}\n` +
+            `📍 *ADRESSE:* ${client.loc}\n` +
+            `🚩 *REPÈRE:* ${client.land}\n\n` +
+            `🛒 *CONTENU DU PANIER :*\n${productStrings}\n` +
+            `💰 *TOTAL À PAYER:* ${totalOrder.toLocaleString()} CFA\n\n` +
+            `_Mode: Paiement à la livraison_`;
+
+          const waLink = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(finalMessage)}`;
+          window.open(waLink, "_blank");
+        });
+
+      // -- EFFET REVEAL AU SCROLL --
+      function reveal() {
+        var reveals = document.querySelectorAll(".reveal");
+        for (var i = 0; i < reveals.length; i++) {
+          var windowHeight = window.innerHeight;
+          var elementTop = reveals[i].getBoundingClientRect().top;
+          var elementVisible = 100;
+          if (elementTop < windowHeight - elementVisible) {
+            reveals[i].classList.add("active");
+          }
+        }
+      }
+      window.addEventListener("scroll", reveal);
+      window.onload = reveal; // Trigger initial
+
+      // -- NAVBAR DYNAMIQUE --
+      window.onscroll = function () {
+        const nav = document.getElementById("main-nav");
+        if (window.pageYOffset > 50) {
+          nav.classList.add("py-2");
+          nav.classList.remove("py-6");
+        } else {
+          nav.classList.add("py-6");
+          nav.classList.remove("py-2");
+        }
+      };
+    </script>
+
+    <script src="scripts.js" defer></script>
+    <script src="features.js"></script>
+  </body>
+</html>
